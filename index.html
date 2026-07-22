@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Money Mindset Companion - Copper Sage</title>
+<link href="https://fonts.googleapis.com/css2?family=Alice&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --copper: #c99485;
+  --copper-dark: #b97562;
+  --sage: #94A898;
+  --cream: #F7F3DE;
+  --deep-teal: #09423C;
+  --turquoise: #4A9B8E;
+  --off-white: #FFFFFF;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(circle at top, #F7F3DE 0%, #94A898 45%, #09423C 100%);
+  color: var(--deep-teal);
+  padding: 40px 20px 80px;
+  max-width: 780px;
+  margin: auto;
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2 {
+  font-family: 'Alice', serif;
+  color: var(--deep-teal);
+  font-weight: 400;
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0.25rem;
+  color: var(--deep-teal);
+  letter-spacing: 0.2px;
+}
+
+p.lead {
+  font-size: 1.05rem;
+  opacity: 0.85;
+  margin-bottom: 1.5rem;
+  color: var(--deep-teal);
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 16px;
+  padding: 28px 24px 24px;
+  margin-top: 20px;
+  box-shadow: 0 4px 24px rgba(9, 66, 60, 0.08);
+  border-left: 4px solid var(--copper);
+  animation: fadeIn 0.4s ease-out;
+}
+
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+  color: var(--deep-teal);
+}
+
+.card p {
+  margin: 0.3rem 0 0.6rem;
+  color: var(--deep-teal);
+  font-size: 0.97rem;
+}
+
+button {
+  background: var(--deep-teal);
+  color: #FFF;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+  font-size: 0.93rem;
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background: #0d5c54;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(9, 66, 60, 0.2);
+}
+
+button.secondary {
+  background: var(--cream);
+  color: var(--deep-teal);
+  border: 1.5px solid var(--copper);
+  font-weight: 600;
+}
+
+button.secondary:hover {
+  background: var(--copper);
+  color: #fff;
+  border-color: var(--copper);
+}
+
+textarea {
+  width: 100%;
+  height: 90px;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(9, 66, 60, 0.15);
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.95rem;
+  resize: vertical;
+  background: #FAFAFA;
+  color: var(--deep-teal);
+  transition: border-color 0.2s;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--turquoise);
+  background: #fff;
+}
+
+.pill-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pill-buttons button {
+  background: var(--cream);
+  color: var(--deep-teal);
+  border: 1.5px solid var(--copper);
+  font-size: 0.88rem;
+  padding: 9px 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+.pill-buttons button:hover {
+  background: var(--copper);
+  color: #fff;
+  border-color: var(--copper);
+  box-shadow: 0 4px 12px rgba(201, 148, 133, 0.3);
+}
+
+.label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--turquoise);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.highlight {
+  color: var(--copper-dark);
+  font-weight: 600;
+}
+
+.archetype-name {
+  font-family: 'Alice', serif;
+  font-weight: 400;
+  font-size: 1.15rem;
+  color: var(--deep-teal);
+}
+
+.soft-note {
+  font-size: 0.88rem;
+  color: var(--deep-teal);
+  opacity: 0.65;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.oracle-card {
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  padding: 0;
+  margin: 20px auto;
+  max-width: 450px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(184, 115, 51, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.oracle-card img {
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  margin: 0 auto;
+}
+
+.oracle-card-preview {
+  background: linear-gradient(135deg, var(--cream) 0%, #FFFFFF 100%);
+  border: 3px solid var(--copper);
+  border-radius: 12px;
+  padding: 40px 24px;
+  margin: 20px auto;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(184, 115, 51, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.oracle-card-preview::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(184, 115, 51, 0.05) 0%, transparent 70%);
+  animation: shimmer 8s ease-in-out infinite;
+}
+
+.oracle-card-icon {
+  font-size: 4rem;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.oracle-card-title {
+  font-family: 'Alice', serif;
+  font-size: 1.6rem;
+  color: var(--copper);
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.oracle-card-subtitle {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--deep-teal);
+  opacity: 0.7;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-section {
+  background: linear-gradient(135deg, var(--deep-teal) 0%, #0d5c54 100%);
+  border-radius: 18px;
+  padding: 36px 28px;
+  margin-top: 30px;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(9, 66, 60, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(184,115,51,0.18) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.cta-section::after {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  left: -40px;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle, rgba(148,168,152,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.cta-eyebrow {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--sage);
+  font-weight: 600;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-headline {
+  font-family: 'Alice', serif;
+  font-size: 1.7rem;
+  color: #fff;
+  margin: 0 0 12px;
+  line-height: 1.3;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-subtext {
+  font-size: 0.97rem;
+  color: rgba(255,255,255,0.82);
+  margin-bottom: 28px;
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-divider {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  margin: 24px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-option {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 20px 20px 18px;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+  text-align: left;
+}
+
+.cta-option-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--copper);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.cta-option-title {
+  font-family: 'Alice', serif;
+  font-size: 1.1rem;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.cta-option-desc {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.72);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.cta-btn-primary {
+  display: block;
+  width: 100%;
+  padding: 13px 20px;
+  background: var(--copper);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.97rem;
+  text-align: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(184,115,51,0.4);
+  letter-spacing: 0.01em;
+}
+
+.cta-btn-primary:hover {
+  background: #a0612a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(184,115,51,0.5);
+}
+
+.cta-btn-secondary {
+  display: block;
+  width: 100%;
+  padding: 13px 20px;
+  background: transparent;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.97rem;
+  text-align: center;
+  transition: all 0.2s ease;
+  border: 2px solid rgba(255,255,255,0.4);
+  letter-spacing: 0.01em;
+}
+
+.cta-btn-secondary:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.7);
+  transform: translateY(-2px);
+}
+
+.cta-badge {
+  display: inline-block;
+  background: var(--copper);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-left: 8px;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(180deg); }
+}
+</style>
+</head>
+<body>
+
+<h1>✨ Money Mindset Companion</h1>
+<p class="lead">
+A Copper Sage CPA companion to gently release overwhelm and shame, reconnect with intuition, and build grounded confidence around money.
+</p>
+
+<div class="card">
+  <div class="label">Step 1 • Naming what's here</div>
+  <h2>What emotion is present when you think about money?</h2>
+  <p>Money taps into old stories and survival wiring. Naming the emotion loosens its grip.</p>
+  <textarea id="emotion" placeholder="Examples: fear, shame, confusion, numbness, pressure, guilt..."></textarea>
+  <button onclick="stepTwo()">Continue</button>
+</div>
+
+<div id="step2" class="card" style="display:none;">
+  <div class="label">Step 2 • Grounding</div>
+  <h2>Let's give your nervous system a moment.</h2>
+  <p>
+    Take one slow breath in through the nose, exhale out through the mouth.<br>
+    Drop your shoulders. Unclench your jaw. Feel the surface beneath you.
+  </p>
+  <p>
+    <span class="label">You named:</span>
+    <span id="emotionDisplay" class="highlight"></span>
+  </p>
+  <p class="soft-note">There's nothing wrong with this emotion. We're just listening to it.</p>
+  <button onclick="stepThree()">I'm Ready</button>
+</div>
+
+<div id="step3" class="card" style="display:none;">
+  <div class="label">Step 3 • Listening for the story</div>
+  <h2>Which story does this emotion sound like?</h2>
+  <p>Choose the one that feels closest. You can always change it later.</p>
+  <div class="pill-buttons">
+    <button class="secondary" onclick="chooseStory('prepared')">I never feel fully prepared.</button>
+    <button class="secondary" onclick="chooseStory('wrongmove')">I'm afraid of making a wrong move.</button>
+    <button class="secondary" onclick="chooseStory('judged')">I don't want to be judged.</button>
+    <button class="secondary" onclick="chooseStory('notgood')">I'm not good with money.</button>
+    <button class="secondary" onclick="chooseStory('abundance')">I don't deserve abundance.</button>
+  </div>
+</div>
+
+<div id="step4" class="card" style="display:none;">
+  <div class="label">Step 4 • Awareness</div>
+  <h2>Your money story (for this moment)</h2>
+  <p id="storyDisplay" style="font-style:italic;"></p>
+  <p class="soft-note">
+    Naming a story doesn't make it "true." It just brings it out of the shadows so it can shift.
+  </p>
+  <button onclick="stepFive()">Next</button>
+</div>
+
+<div id="step5" class="card" style="display:none;">
+  <div class="label">Step 5 • Aligned archetype</div>
+  <h2>Your current money mindset archetype</h2>
+  
+  <div class="oracle-card-preview">
+    <div class="oracle-card-icon" id="cardIcon"></div>
+    <div class="oracle-card-subtitle">Money Mindset Oracle</div>
+    <div class="oracle-card-title" id="archetypeName"></div>
+  </div>
+  
+  <div style="text-align: center; margin: 20px 0;">
+    <button class="secondary" onclick="viewOracleCard()" style="font-size: 1rem;">
+      ✨ View Your Oracle Card
+    </button>
+  </div>
+  
+  <p id="archetypeDesc" style="margin-top: 20px;"></p>
+  <p class="soft-note">
+    This isn't a life sentence. It's a snapshot of how your system is trying to protect you right now.
+  </p>
+  <button onclick="stepSix()">Next</button>
+</div>
+
+<div id="step6" class="card" style="display:none;">
+  <div class="label">Step 6 • Micro-action</div>
+  <h2>Your next aligned micro-action</h2>
+  <p>Confidence is built through small, grounded actions - not all-or-nothing overhauls.</p>
+  <p>Your suggested micro-action:</p>
+  <p id="actionDisplay" class="highlight"></p>
+  <p class="soft-note">
+    If this feels too big, shrink it. Your only job is to move one step closer to clarity.
+  </p>
+  <button onclick="stepSeven()">Continue</button>
+</div>
+
+<div id="step7" class="card" style="display:none;">
+  <div class="label">Step 7 • Intuitive symbolism</div>
+  <h2>A symbolic insight for this season</h2>
+  <p>This is a metaphorical "card pull" for reflection, not prediction.</p>
+  <p id="tarotDisplay" style="font-weight:bold; color:var(--deep-teal);"></p>
+  <button onclick="stepEight()">Next</button>
+</div>
+
+<div id="step8" class="card" style="display:none;">
+  <div class="label">Step 8 • Integration</div>
+  <h2>Integration & affirmation</h2>
+  <p>
+    You're rebuilding your relationship with money - from fear and fog into clarity and partnership.
+  </p>
+  <p id="affirmationDisplay" class="highlight"></p>
+  <p class="soft-note">
+    Come back anytime you feel overwhelmed. Repetition rewires the story. Small steps compound into deep confidence.
+  </p>
+
+  <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(9, 66, 60, 0.2);">
+    <p style="font-weight: 600; color: var(--deep-teal); margin-bottom: 10px;">
+      💫 Want the complete Money Mindset Oracle deck?
+    </p>
+    <p style="font-size: 0.9rem; opacity: 0.85; margin-bottom: 15px;">
+      Download all 5 oracle cards as a printable PDF to use whenever you need grounding and clarity.
+    </p>
+    <a href="https://drive.google.com/uc?export=download&id=1ITKNgj4BfQj0XPm_e4xMwERBoJ_3alwW" target="_blank" rel="noopener noreferrer" class="download-link">
+      Download Complete Oracle Deck
+    </a>
+  </div>
+
+  <!-- SCROLL-STOPPING CTA -->
+  <div class="cta-section">
+    <div class="cta-eyebrow">✦ You've taken the first step ✦</div>
+    <h2 class="cta-headline">Ready to stop running your business on avoidance — and start running it on clarity?</h2>
+    <p class="cta-subtext">
+      This was your starting line. What comes next is the system, the ritual, and the community that makes it stick.
+    </p>
+
+    <div class="cta-option">
+      <div class="cta-option-label">Free</div>
+      <div class="cta-option-title">Join the Finance Flow Lab</div>
+      <div class="cta-option-desc">
+        A free community for passion-led women entrepreneurs who are done with avoidance and ready to build real financial confidence — together.
+      </div>
+      <a href="https://www.skool.com/level-up-ffl-challenge-4880/about" target="_blank" rel="noopener noreferrer" class="cta-btn-secondary">
+        Join Free → Finance Flow Lab
+      </a>
+    </div>
+
+    <hr class="cta-divider">
+
+    <div class="cta-option">
+      <div class="cta-option-label">Get the Full Experience</div>
+      <div class="cta-option-title">Money Mindset Companion <span class="cta-badge">Full App</span></div>
+      <div class="cta-option-desc">
+        The complete interactive experience — deeper prompts, your full oracle card deck, and the tools to build a monthly money ritual that actually fits how you think.
+      </div>
+      <a href="https://coppersagecpa.com/money-mindset-companion" target="_blank" rel="noopener noreferrer" class="cta-btn-primary">
+        Get Full Access →
+      </a>
+    </div>
+
+    <div class="cta-option" style="margin-bottom: 0;">
+      <div class="cta-option-label">Best Value</div>
+      <div class="cta-option-title">Join Premium <span class="cta-badge">Included</span></div>
+      <div class="cta-option-desc">
+        Get the Money Mindset Companion plus the full Financial Flow Practice, live support, and everything you need to finally run your business on intention — not guesswork.
+      </div>
+      <a href="https://www.skool.com/level-up-ffl-challenge-4880/about" target="_blank" rel="noopener noreferrer" class="cta-btn-primary">
+        Explore Premium →
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function stepTwo() {
+  var emotion = document.getElementById('emotion').value;
+  if (!emotion.trim()) {
+    alert("Take your time - name the emotion first, even if it's just one word.");
+    return;
+  }
+  document.getElementById('emotionDisplay').textContent = emotion.trim();
+  document.getElementById('step2').style.display = 'block';
+  setTimeout(function() {
+    document.getElementById('step2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+function stepThree() {
+  document.getElementById('step3').style.display = 'block';
+  setTimeout(function() {
+    document.getElementById('step3').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+function chooseStory(storyKey) {
+  var storyText = '';
+  var archetypeName = '';
+  var archetypeDesc = '';
+  var cardImageUrl = '';
+  var cardIcon = '';
+  
+  if (storyKey === 'prepared') {
+    storyText = 'I never feel fully prepared.';
+    archetypeName = 'The Vigilant Guardian';
+    archetypeDesc = 'You scan for risk and want everything "just right" before you move. Your gift is care and foresight. Your growth edge is trusting that small, imperfect actions still create safety and momentum.';
+    cardImageUrl = 'https://res.cloudinary.com/dnqgvgr7p/image/upload/f_auto,q_auto/v1769096314/vigilant_guardian_card_zkvmbw.png';
+    cardIcon = '🛡️';
+  } else if (storyKey === 'wrongmove') {
+    storyText = 'I\'m afraid of making a wrong move.';
+    archetypeName = 'The Careful Oracle';
+    archetypeDesc = 'You read the energy of every decision and fear irreversible mistakes. Your gift is discernment. Your growth edge is allowing experiments and learning to replace all-or-nothing thinking.';
+    cardImageUrl = 'https://res.cloudinary.com/dnqgvgr7p/image/upload/f_auto,q_auto/v1769096314/careful_oracle_card_qr58ez.png';
+    cardIcon = '🔮';
+  } else if (storyKey === 'judged') {
+    storyText = 'I don\'t want to be judged.';
+    archetypeName = 'The Hidden Healer';
+    archetypeDesc = 'You carry deep value but keep it partially hidden to avoid criticism. Your gift is depth and sensitivity. Your growth edge is letting your work be seen while remembering that judgment doesn\'t define your worth.';
+    cardImageUrl = 'https://res.cloudinary.com/dnqgvgr7p/image/upload/f_auto,q_auto/v1769096314/hidden_healer_card_uarc3h.png';
+    cardIcon = '🌙';
+  } else if (storyKey === 'notgood') {
+    storyText = 'I\'m not good with money.';
+    archetypeName = 'The Emerging Steward';
+    archetypeDesc = 'You\'ve internalized a story that money "isn\'t your thing." Your gift is humility and willingness to learn. Your growth edge is practicing tiny, consistent actions that prove to your nervous system you are capable.';
+    cardImageUrl = 'https://res.cloudinary.com/dnqgvgr7p/image/upload/f_auto,q_auto/v1769096314/emerging_steward_Card_o4coac.png';
+    cardIcon = '🌱';
+  } else if (storyKey === 'abundance') {
+    storyText = 'I don\'t deserve abundance.';
+    archetypeName = 'The Worthy Alchemist';
+    archetypeDesc = 'You pour magic into others but question your own right to thrive. Your gift is generosity and transformation. Your growth edge is allowing support, ease, and profit to flow toward you, not just through you.';
+    cardImageUrl = 'https://res.cloudinary.com/dnqgvgr7p/image/upload/f_auto,q_auto/v1769096314/worthy_alchemist_card_ejau8w.png';
+    cardIcon = '✨';
+  }
+  
+  window.currentCardUrl = cardImageUrl;
+  
+  document.getElementById('storyDisplay').textContent = storyText;
+  document.getElementById('archetypeName').textContent = archetypeName;
+  document.getElementById('archetypeDesc').textContent = archetypeDesc;
+  document.getElementById('cardIcon').textContent = cardIcon;
+  
+  var actions = [
+    "Take one photo of a single receipt today and drop it into your business folder.",
+    "Open your bank app, look at the balance once, then close it. No analysis - just visibility.",
+    "Write down one product and estimate what it costs you to make. Awareness is your first profit tool.",
+    "List three money wins from the last month, no matter how small.",
+    "Spend three minutes tidying the physical or digital space where you handle money."
+  ];
+  document.getElementById('actionDisplay').textContent = actions[Math.floor(Math.random() * actions.length)];
+  
+  var tarotMessages = [
+    "The Hermit - Clarity comes when you pause and look inward, not when you outrun the feeling.",
+    "Strength - Your courage is quiet and consistent. Each small money action is an act of strength.",
+    "Temperance - Your balance grows as you blend intuition with gentle structure, one choice at a time.",
+    "The Star - Hope isn't naive; it's a direction your actions can move toward.",
+    "The Magician - You already hold the tools you need. This is about using them with intention."
+  ];
+  document.getElementById('tarotDisplay').textContent = tarotMessages[Math.floor(Math.random() * tarotMessages.length)];
+  
+  var affirmations = [
+    "I am safe to build clarity around money one step at a time.",
+    "My relationship with money is healing, strengthening, and becoming more honest.",
+    "I release shame and choose one grounded action to support myself today.",
+    "I am capable of learning new financial skills and rhythms at my own pace.",
+    "Abundance doesn't require perfection - just presence, care, and intention."
+  ];
+  document.getElementById('affirmationDisplay').textContent = affirmations[Math.floor(Math.random() * affirmations.length)];
+  
+  document.getElementById('step4').style.display = 'block';
+  setTimeout(function() {
+    document.getElementById('step4').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+function viewOracleCard() {
+  if (window.currentCardUrl) {
+    window.open(window.currentCardUrl, '_blank');
+  }
+}
+
+function stepFive() {
+  document.getElementById('step5').style.display = 'block';
+  setTimeout(function() {
+    document.getElementById('step5').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+function stepSix() {
+  document.getElementById('step6').style.display = 'block';
+  setTimeout(function() {
+    document.getElementById('step6').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+function stepSeven() {
+  document.getElementById('step7').style.display = 'block';
+  setTimeout(function() {
+    document.getElementById('step7').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+function stepEight() {
+  document.getElementById('step8').style.display = 'block';
+  setTimeout(function() {
+    document.getElementById('step8').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+</script>
+
+</body>
+</html>
