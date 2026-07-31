@@ -294,14 +294,18 @@ textarea:focus {
   font-size: 0.82rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--sage);
+  /* lifted sage tint: small uppercase text needs 4.5:1 on the teal panel */
+  color: #bdcdc0;
   font-weight: 600;
   margin-bottom: 10px;
   position: relative;
   z-index: 1;
 }
 
-.cta-headline {
+/* Scoped under .cta-section so these beat the light-theme
+   `.card h2` / `.card p` rules (both 0-1-1) that would otherwise
+   paint this text deep teal on the dark teal CTA panel. */
+.cta-section .cta-headline {
   font-family: 'Alice', serif;
   font-size: 1.7rem;
   color: var(--cream);
@@ -311,9 +315,9 @@ textarea:focus {
   z-index: 1;
 }
 
-.cta-subtext {
+.cta-section .cta-subtext {
   font-size: 0.97rem;
-  color: rgba(247, 243, 222, 0.85);
+  color: rgba(247, 243, 222, 0.92);
   margin-bottom: 28px;
   line-height: 1.6;
   position: relative;
@@ -329,8 +333,8 @@ textarea:focus {
 }
 
 .cta-option {
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.18);
+  border: 1px solid rgba(255,255,255,0.16);
   border-radius: 14px;
   padding: 20px 20px 18px;
   margin-bottom: 14px;
@@ -343,7 +347,8 @@ textarea:focus {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--copper);
+  /* light-copper brand tint: 12px uppercase needs 4.5:1 on the panel */
+  color: #d9b3a8;
   font-weight: 600;
   margin-bottom: 4px;
 }
