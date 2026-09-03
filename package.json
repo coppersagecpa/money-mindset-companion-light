@@ -1,0 +1,24 @@
+{
+  "name": "money-mindset-companion-light",
+  "version": "1.0.0",
+  "description": "Money Mindset Companion (light) — interactive money mindset guide for Copper Sage CPA (Audience Growth Society Bundle)",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coppersagecpa/money-mindset-companion-light.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/coppersagecpa/money-mindset-companion-light/issues"
+  },
+  "homepage": "https://github.com/coppersagecpa/money-mindset-companion-light#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
